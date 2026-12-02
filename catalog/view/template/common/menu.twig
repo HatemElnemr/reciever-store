@@ -1,0 +1,10 @@
+{% set is_home = active_route == 'common/home' %}
+{% set is_products = active_route starts with 'product/' and active_route != 'product/compare' %}
+{% set is_compare = active_route == 'product/compare' %}
+{% set is_contact = active_route == 'information/contact' %}
+<nav class="st-navigation" aria-label="Store navigation">
+  <a class="st-nav-link{% if is_home %} is-active{% endif %}" href="{{ home }}"{% if is_home %} aria-current="page"{% endif %}>{{ text_home }}</a>
+  <a class="st-nav-link{% if is_products %} is-active{% endif %}" href="{{ catalog_href }}"{% if is_products %} aria-current="page"{% endif %}>{{ text_catalog }}</a>
+  <a class="st-nav-link{% if is_compare %} is-active{% endif %}" href="{{ compare_href }}"{% if is_compare %} aria-current="page"{% endif %}>{{ text_compare }}</a>
+  <a class="st-nav-link{% if is_contact %} is-active{% endif %}" href="{{ contact_href }}"{% if is_contact %} aria-current="page"{% endif %}>{{ text_contact }}</a>
+</nav>

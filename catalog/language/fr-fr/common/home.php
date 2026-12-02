@@ -1,0 +1,20 @@
+<?php
+$_['text_hero_title'] = 'Trouvez la commande adaptée à votre appareil';
+$_['text_hero_desc'] = 'Recherchez par référence ou marque pour trouver des télécommandes, récepteurs et accessoires compatibles.';
+$_['text_model_label'] = 'Modèle ou référence';
+$_['text_brand_label'] = 'Marque';
+$_['text_brand_disclosure'] = 'Rechercher par marque';
+$_['text_compatibility_submit'] = 'Trouver des produits compatibles';
+$_['text_searching'] = 'Recherche en cours…';
+$_['text_no_matches'] = 'Aucun produit correspondant. Essayez une autre référence ou recherchez par marque.';
+$_['text_matches_count'] = '%s produits correspondants';
+$_['text_compatible'] = 'Produit correspondant';
+$_['text_view_product'] = 'Voir les détails';
+$_['text_search_error'] = 'La recherche a échoué. Veuillez réessayer.';
+$_['text_categories'] = 'Acheter par catégorie';
+$_['text_featured_products'] = 'Produits sélectionnés';
+$_['text_browse_catalog'] = 'Voir tous les produits';
+$_['text_add_to_cart'] = 'Ajouter au panier';
+$_['text_in_stock'] = 'En stock';
+$_['text_low_stock'] = 'Plus que %d';
+$_['text_out_of_stock'] = 'Indisponible';$_['text_brand_placeholder'] = 'Par exemple, Samsung ou LG';

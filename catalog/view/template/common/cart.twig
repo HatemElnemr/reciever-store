@@ -1,0 +1,39 @@
+<div class="dropdown st-cart">
+  <button type="button" class="st-cart-trigger" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ text_items }}" title="{{ text_items }}">
+    <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+    <span class="st-cart-label">{{ text_items }}</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end st-cart-panel">
+    {% if products %}
+      <div class="st-cart-items">
+        {% for product in products %}
+          <article class="st-cart-item">
+            {% if product.thumb %}<a class="st-cart-image" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}"/></a>{% endif %}
+            <div class="st-cart-product">
+              <a href="{{ product.href }}">{{ product.name }}</a>
+              <span>{{ text_model }}: {{ product.model }}</span>
+              {% for option in product.option %}<span>{{ option.name }}: {{ option.value }}</span>{% endfor %}
+              {% if product.subscription %}<span>{{ text_subscription }}: {{ product.subscription }}</span>{% endif %}
+              {% if product.reward %}<span>{{ text_points }}: {{ product.reward }}</span>{% endif %}
+              <span>{{ product.quantity }} &times; {{ product.price }}</span>
+            </div>
+            <strong class="st-cart-total">{{ product.total }}</strong>
+            <form action="{{ remove }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ list }}" data-oc-target="#cart">
+              <input type="hidden" name="key" value="{{ product.cart_id }}"/>
+              <button type="submit" class="st-cart-remove" title="{{ text_remove_item }}" aria-label="{{ text_remove_item }}"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="st-cart-summary">
+        {% for total in totals %}<div><span>{{ total.title }}</span><strong>{{ total.text }}</strong></div>{% endfor %}
+        <div class="st-cart-actions">
+          <a href="{{ cart }}">{{ text_cart }}</a>
+          <a href="{{ checkout }}">{{ text_checkout }}</a>
+        </div>
+      </div>
+    {% else %}
+      <p class="st-cart-empty">{{ text_no_results }}</p>
+    {% endif %}
+  </div>
+</div>

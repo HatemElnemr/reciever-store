@@ -1,0 +1,29 @@
+{{ header }}
+<div id="account-forgotten" class="container st-auth-page st-auth-credential">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>{% endfor %}
+  </ul>
+  <main id="content" class="st-auth-content">
+    {{ content_top }}
+    <header class="st-auth-register-heading">
+      <span class="st-auth-icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+      <div><h1>{{ heading_title }}</h1><p>{{ text_email }}</p></div>
+    </header>
+    <form id="form-forgotten" class="st-auth-form st-auth-narrow" action="{{ confirm }}" method="post" data-oc-toggle="ajax">
+      <fieldset class="st-auth-fieldset">
+        <legend><i class="fa-regular fa-envelope" aria-hidden="true"></i>{{ text_your_email }}</legend>
+        <div class="mb-3 required">
+          <label for="input-email" class="form-label">{{ entry_email }}</label>
+          <input type="text" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="form-control" autocomplete="email"/>
+          <div id="error-email" class="invalid-feedback"></div>
+        </div>
+      </fieldset>
+      <div class="st-auth-register-submit">
+        <a href="{{ back }}" class="btn btn-light">{{ button_back }}</a>
+        <button type="submit" class="btn btn-primary">{{ button_continue }}</button>
+      </div>
+    </form>
+    {{ content_bottom }}
+  </main>
+</div>
+{{ footer }}

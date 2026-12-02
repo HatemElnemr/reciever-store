@@ -1,0 +1,21 @@
+<?php
+$_['text_hero_title'] = 'Find the right control for your device';
+$_['text_hero_desc'] = 'Search by model number or brand to find compatible remotes, receivers and signal accessories.';
+$_['text_model_label'] = 'Device model or code';
+$_['text_brand_label'] = 'Brand';
+$_['text_brand_disclosure'] = 'Search by brand instead';
+$_['text_compatibility_submit'] = 'Find compatible products';
+$_['text_searching'] = 'Searching…';
+$_['text_no_matches'] = 'No matching products found. Try another model number or search by brand.';
+$_['text_matches_count'] = '%s matching products found';
+$_['text_compatible'] = 'Matching result';
+$_['text_view_product'] = 'View details';
+$_['text_search_error'] = 'Search could not be completed. Please try again.';
+$_['text_categories'] = 'Shop by category';
+$_['text_featured_products'] = 'Featured products';
+$_['text_browse_catalog'] = 'Browse all products';
+$_['text_add_to_cart'] = 'Add to cart';
+$_['text_in_stock'] = 'In stock';
+$_['text_low_stock'] = 'Only %d left';
+$_['text_out_of_stock'] = 'Out of stock';
+$_['text_brand_placeholder'] = 'For example, Samsung or LG';

@@ -1,0 +1,173 @@
+{{ header }}
+<div id="product-compare" class="container st-compare-page">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> {{ success }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <header class="st-page-heading">
+        <p class="st-eyebrow">{{ text_product }}</p>
+        <h1>{{ heading_title }}</h1>
+      </header>
+      {% if products %}
+        <div class="st-compare-actions">
+          <label class="st-diff-toggle" for="toggle-diffs">
+            <input type="checkbox" id="toggle-diffs" class="form-check-input"/>
+            <span>{{ text_differences_only }}</span>
+          </label>
+          <button type="button" class="btn btn-light" onclick="window.print()">
+            <span class="material-symbols-outlined" aria-hidden="true">print</span>
+            {{ text_print_compare }}
+          </button>
+        </div>
+        <div class="st-compare-scroll" role="region" aria-label="{{ heading_title }}" tabindex="0">
+        <table class="table table-bordered st-compare-table">
+          <thead>
+            <tr>
+              <td colspan="{{ products|length + 1 }}"><strong>{{ text_product }}</strong></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="comp-row">
+              <td>{{ text_name }}</td>
+              {% for product in products %}
+                <td><a href="{{ product.href }}"><strong>{{ product.name }}</strong></a></td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_image }}</td>
+              {% for product in products %}
+                <td class="text-center">{% if product.thumb %} <img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-thumbnail"/> {% endif %}</td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_price }}</td>
+              {% for product in products %}
+                <td>{% if not product.special %}
+                    {{ product.price }}
+                  {% else %}
+                    <span class="price-new">{{ product.special }}</span> <span class="price-old">{{ product.price }}</span>
+                  {% endif %}</td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_model }}</td>
+              {% for product in products %}
+                <td>{{ product.model }}</td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_manufacturer }}</td>
+              {% for product in products %}
+                <td>{{ product.manufacturer }}</td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_availability }}</td>
+              {% for product in products %}
+                <td>{{ product.availability }}</td>
+              {% endfor %}
+            </tr>
+            {% if review_status %}
+              <tr class="comp-row">
+                <td>{{ text_rating }}</td>
+                {% for product in products %}
+                  <td class="rating">
+                    {% for i in 1..5 %}
+                      {% if product.rating < i %}
+                        <span class="fa-stack"><i class="fa-regular fa-star fa-stack-1x"></i></span>
+                      {% else %}
+                        <span class="fa-stack"><i class="fa-solid fa-star fa-stack-1x"></i><i class="fa-regular fa-star fa-stack-1x"></i></span>
+                      {% endif %}
+                    {% endfor %}
+                    <br/>
+                    {{ product.reviews }}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endif %}
+            <tr class="comp-row">
+              <td>{{ text_summary }}</td>
+              {% for product in products %}
+                <td class="description">{{ product.description }}</td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_weight }}</td>
+              {% for product in products %}
+                <td>{{ product.weight }}</td>
+              {% endfor %}
+            </tr>
+            <tr class="comp-row">
+              <td>{{ text_dimension }}</td>
+              {% for product in products %}
+                <td>{{ product.length }} x {{ product.width }} x {{ product.height }}</td>
+              {% endfor %} </tr>
+          {% for attribute_group in attribute_groups %}
+              <tr class="st-compare-section">
+                <th colspan="{{ products|length + 1 }}"><strong>{{ attribute_group.name }}</strong></th>
+              </tr>
+            {% for key, attribute in attribute_group.attribute %}
+                <tr class="comp-row">
+                  <td>{{ attribute.name }}</td>
+                  {% for product in products %}
+                    <td>{% if product.attribute[key] %}{{ product.attribute[key] }}{% endif %}</td>
+                  {% endfor %}
+                </tr>
+            {% endfor %}
+          {% endfor %}
+          <tr>
+            <td></td>
+            {% for product in products %}
+              <td class="text-center">
+                <form action="{{ cart_add }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart">
+                  <button type="submit" id="button-confirm" class="btn btn-primary btn-block">{{ button_cart }}</button>
+                  <input type="hidden" name="product_id" value="{{ product.product_id }}"/> <input type="hidden" name="quantity" value="{{ product.minimum }}"/>
+                  <a href="{{ product.remove }}" class="btn btn-danger btn-block">{{ button_remove }}</a>
+                </form>
+              </td>
+            {% endfor %}
+          </tr>
+          </tbody>
+        </table>
+        </div>
+      {% else %}
+        <div class="st-empty-state"><p>{{ text_no_results }}</p></div>
+        <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+      {% endif %}
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+<script>
+(function() {
+  var toggle = document.getElementById('toggle-diffs');
+  var rows = document.querySelectorAll('#product-compare .comp-row');
+
+  if (!toggle || !rows.length) return;
+
+  toggle.addEventListener('change', function() {
+    rows.forEach(function(row) {
+      var values = Array.prototype.slice.call(row.cells, 1).map(function(cell) {
+        var images = Array.prototype.map.call(cell.querySelectorAll('img'), function(image) {
+          return image.getAttribute('alt') || image.getAttribute('src') || '';
+        });
+
+        return (cell.textContent + ' ' + images.join(' ')).replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+      });
+      var identical = values.length > 1 && values.every(function(value) {
+        return value === values[0];
+      });
+
+      row.classList.toggle('d-none', toggle.checked && identical);
+    });
+  });
+})();
+</script>
+{{ footer }} 

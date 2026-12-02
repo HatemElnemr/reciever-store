@@ -1,0 +1,137 @@
+{{ header }}{{ column_left }}
+<div id="content" class="st-admin-dashboard-page">
+  <div class="page-header">
+    <div class="container-fluid">
+      {% if developer_status %}
+        <div class="float-end">
+          <button type="button" id="button-setting" data-bs-toggle="tooltip" title="{{ button_developer }}" class="btn btn-info"><i class="fa-solid fa-cog"></i></button>
+        </div>
+      {% endif %}
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid st-admin-dashboard">
+    <section class="st-dashboard-hero">
+      <div>
+        <h1>{{ heading_title }}</h1>
+        <p>{{ text_dashboard_intro }}</p>
+      </div>
+      <div class="st-dashboard-count" aria-label="{{ text_control_links }}">
+        <strong>{{ control_count }}</strong>
+        <span>{{ text_control_links }}</span>
+      </div>
+    </section>
+
+    {% for row in rows %}
+      <div class="row st-dashboard-widgets">
+        {% for dashboard_1 in row %}
+          {% set class = 'col-lg-%s %s'|format(dashboard_1.width, 'col-md-3 col-sm-6') %}
+          {% for dashboard_2 in row %}
+            {% if dashboard_2.width > 3 %}
+              {% set class = 'col-lg-%s %s'|format(dashboard_1.width, 'col-md-12 col-sm-12') %}
+            {% endif %}
+          {% endfor %}
+          <div class="{{ class }} mb-3">{{ dashboard_1.output }}</div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    {% if can_edit_store_name %}
+      <section class="st-dashboard-brand-editor" aria-labelledby="store-name-heading">
+        <div class="st-dashboard-brand-copy">
+          <h2 id="store-name-heading">{{ text_store_name }}</h2>
+          <p>{{ text_store_name_help }}</p>
+        </div>
+        <form id="form-store-name" action="{{ save_store_name }}" method="post">
+          <label class="visually-hidden" for="input-store-name">{{ text_store_name }}</label>
+          <input id="input-store-name" type="text" name="store_name" value="{{ store_name }}" maxlength="64" autocomplete="organization" dir="auto" required/>
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>{{ text_save_store_name }}</span></button>
+        </form>
+        <p id="store-name-status" class="st-dashboard-brand-status" role="status" aria-live="polite"></p>
+      </section>
+    {% endif %}
+
+    <section class="st-dashboard-grid" aria-label="{{ text_navigation }}">
+      {% for group in control_groups %}
+        <article class="st-dashboard-card">
+          <header class="st-dashboard-card-heading">
+            <span class="st-dashboard-icon"><i class="{{ group.icon }}" aria-hidden="true"></i></span>
+            <div>
+              <h2>{{ group.name }}</h2>
+              <span>{{ group.links|length }} {{ text_control_links }}</span>
+            </div>
+          </header>
+          <nav aria-label="{{ group.name }}">
+            <ul class="st-dashboard-links">
+              {% for link in group.links %}
+                <li><a href="{{ link.href }}"><span>{{ link.name }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </article>
+      {% endfor %}
+    </section>
+
+  </div>
+  {{ security }}
+</div>
+<script type="text/javascript"><!--
+$('#button-setting').on('click', function() {
+    $.ajax({
+        url: 'index.php?route=common/developer&user_token={{ user_token }}',
+        dataType: 'html',
+        beforeSend: function() {
+            $('#button-setting').button('loading');
+        },
+        complete: function() {
+            $('#button-setting').button('reset');
+        },
+        success: function(html) {
+            $('#modal-developer').remove();
+
+            $('body').prepend(html);
+
+            $('#modal-developer').modal('show');
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            console.log(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+});
+
+$('#form-store-name').on('submit', function(event) {
+    event.preventDefault();
+
+    const form = this;
+    const button = $(form).find('button[type="submit"]');
+    const status = $('#store-name-status');
+
+    button.prop('disabled', true);
+    status.removeClass('is-error is-success').text('');
+
+    $.ajax({
+        url: form.action,
+        type: 'post',
+        data: $(form).serialize(),
+        dataType: 'json'
+    }).done(function(json) {
+        if (json.error) {
+            status.addClass('is-error').text(json.error);
+            return;
+        }
+
+        $('#input-store-name').val(json.store_name);
+        $('#header .st-admin-brand span, #footer .st-footer-store-name').text(json.store_name);
+        status.addClass('is-success').text(json.success);
+    }).fail(function() {
+        status.addClass('is-error').text('{{ error_store_name }}');
+    }).always(function() {
+        button.prop('disabled', false);
+    });
+});
+//--></script>
+{{ footer }}

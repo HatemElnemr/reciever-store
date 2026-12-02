@@ -1,0 +1,68 @@
+{{ header }}
+<div id="account-account" class="container st-profile-page st-profile-overview">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if success %}<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ success }}</div>{% endif %}
+  <main id="content" class="st-profile-content">
+    {{ content_top }}
+    <header class="st-profile-hero">
+      <span class="st-profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+      <div class="st-profile-hero-copy">
+        <p class="st-auth-eyebrow">{{ text_account }}</p>
+        <h1>{{ text_my_account }}</h1>
+      </div>
+      <a class="btn btn-primary st-profile-edit-link" href="{{ edit }}"><i class="fa-solid fa-user-pen" aria-hidden="true"></i><span>{{ text_edit }}</span></a>
+    </header>
+
+    <div class="st-profile-grid">
+      <section class="st-profile-card">
+        <header class="st-profile-card-heading"><span class="st-profile-card-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span><h2>{{ text_account }}</h2></header>
+        <nav class="st-profile-link-list" aria-label="{{ text_account }}">
+          <a href="{{ edit }}"><i class="fa-regular fa-id-card" aria-hidden="true"></i><span>{{ text_edit }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ password }}"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>{{ text_password }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ address }}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{{ text_address }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ payment_method }}"><i class="fa-regular fa-credit-card" aria-hidden="true"></i><span>{{ text_payment_method }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ wishlist }}"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>{{ text_wishlist }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </nav>
+      </section>
+
+      <section class="st-profile-card">
+        <header class="st-profile-card-heading"><span class="st-profile-card-icon" aria-hidden="true"><i class="fa-solid fa-box-open"></i></span><h2>{{ text_my_orders }}</h2></header>
+        <nav class="st-profile-link-list" aria-label="{{ text_my_orders }}">
+          <a href="{{ order }}"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>{{ text_order }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ subscription }}"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i><span>{{ text_subscription }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ download }}"><i class="fa-solid fa-download" aria-hidden="true"></i><span>{{ text_download }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          {% if reward %}<a href="{{ reward }}"><i class="fa-solid fa-star" aria-hidden="true"></i><span>{{ text_reward }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% endif %}
+          <a href="{{ return }}"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i><span>{{ text_return }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="{{ transaction }}"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>{{ text_transaction }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </nav>
+      </section>
+
+      {% if affiliate %}
+        <section class="st-profile-card">
+          <header class="st-profile-card-heading"><span class="st-profile-card-icon" aria-hidden="true"><i class="fa-solid fa-share-nodes"></i></span><h2>{{ text_my_affiliate }}</h2></header>
+          <nav class="st-profile-link-list" aria-label="{{ text_my_affiliate }}">
+            {% if not tracking %}
+              <a href="{{ affiliate }}"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span>{{ text_affiliate_add }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            {% else %}
+              <a href="{{ affiliate }}"><i class="fa-solid fa-user-pen" aria-hidden="true"></i><span>{{ text_affiliate_edit }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="{{ tracking }}"><i class="fa-solid fa-link" aria-hidden="true"></i><span>{{ text_tracking }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            {% endif %}
+          </nav>
+        </section>
+      {% endif %}
+
+      <section class="st-profile-card st-profile-newsletter">
+        <header class="st-profile-card-heading"><span class="st-profile-card-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span><h2>{{ text_my_newsletter }}</h2></header>
+        <nav class="st-profile-link-list" aria-label="{{ text_my_newsletter }}">
+          <a href="{{ newsletter }}"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i><span>{{ text_newsletter }}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </nav>
+      </section>
+    </div>
+    {{ content_bottom }}
+  </main>
+</div>
+{{ footer }}

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.dump
+system/storage/backup/**
+system/storage/cache/**
+system/storage/download/**
+system/storage/logs/**
+system/storage/marketplace/**
+system/storage/session/**
+system/storage/upload/**

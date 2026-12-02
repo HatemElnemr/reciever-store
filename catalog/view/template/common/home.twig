@@ -1,0 +1,139 @@
+{{ header }}
+<div class="container st-home">
+  <section class="st-home-hero" aria-labelledby="home-title">
+    <div class="st-home-hero-copy">
+      <p class="st-eyebrow">{{ name }}</p>
+      <h1 id="home-title">{{ text_hero_title }}</h1>
+      <p>{{ text_hero_desc }}</p>
+    </div>
+    <form id="compatibility-engine" class="st-compatibility" action="{{ compatibility_action }}" method="post" data-compatibility-form>
+      <div class="st-compat-form">
+        <label class="st-compat-model">
+          <span>{{ text_model_label }}</span>
+          <input type="search" name="model" autocomplete="off" placeholder="{{ text_model_label }}" aria-describedby="compatibility-help"/>
+        </label>
+        <details class="st-brand-option">
+          <summary>{{ text_brand_disclosure }}</summary>
+          <label>
+            <span>{{ text_brand_label }}</span>
+            <input type="search" name="brand" autocomplete="off" placeholder="{{ text_brand_placeholder }}"/>
+          </label>
+        </details>
+        <button class="btn btn-primary st-compat-submit" type="submit"><span>{{ text_compatibility_submit }}</span></button>
+      </div>
+      <p id="compatibility-help" class="st-compat-help">{{ text_hero_desc }}</p>
+      <div class="st-compat-results" data-compatibility-results aria-live="polite" aria-atomic="true"></div>
+    </form>
+  </section>
+
+  {% if categories %}
+    <section class="st-home-section" aria-labelledby="categories-title">
+      <div class="st-section-heading"><h2 id="categories-title">{{ text_categories }}</h2><span>{{ total_products }}</span></div>
+      <div class="st-category-links">
+        {% for category in categories %}<a class="st-category-link" href="{{ category.href }}"><span>{{ category.name }}</span><span>{{ category.total }}</span></a>{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if products %}
+    <section class="st-home-section" aria-labelledby="featured-title">
+      <div class="st-section-heading"><h2 id="featured-title">{{ text_featured_products }}</h2><a href="{{ search_url }}">{{ text_browse_catalog }}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
+      <div class="st-home-products">
+        {% for product in products %}
+          <article class="st-home-product">
+            <a class="st-home-product-image" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" loading="lazy" width="400" height="400"/></a>
+            <div class="st-home-product-content">
+              <p class="st-product-model">{{ text_model_label }}: {{ product.model }}</p>
+              <h3><a href="{{ product.href }}">{{ product.name }}</a></h3>
+              {% if product.tech_specs %}<ul class="st-product-specs">{% for spec in product.tech_specs %}<li><span>{{ spec.name }}</span><strong>{{ spec.text }}</strong></li>{% endfor %}</ul>{% endif %}
+              <p class="st-product-description">{{ product.description }}</p>
+              <div class="st-home-product-bottom">
+                <div class="st-product-prices">{% if product.special %}<del>{{ product.price }}</del><strong>{{ product.special }}</strong>{% elseif product.price %}<strong>{{ product.price }}</strong>{% endif %}<span class="{% if product.quantity > 0 %}is-available{% else %}is-out-of-stock{% endif %}">{% if product.quantity > 0 %}{{ text_in_stock }}{% else %}{{ text_out_of_stock }}{% endif %}</span></div>
+                {% if product.quantity > 0 %}<form action="{{ cart_add }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="st-home-add-form"><input type="hidden" name="product_id" value="{{ product.product_id }}"/><input type="hidden" name="quantity" value="{{ product.minimum }}"/><button class="btn btn-primary st-add-button" type="submit"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span class="st-button-label">{{ text_add_to_cart }}</span></button></form>{% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+<script>
+(() => {
+  const form = document.querySelector('[data-compatibility-form]');
+  if (!form) return;
+  const resultBox = form.querySelector('[data-compatibility-results]');
+  const modelInput = form.querySelector('[name="model"]');
+  const brandInput = form.querySelector('[name="brand"]');
+  const submit = form.querySelector('button[type="submit"]');
+  const endpoint = form.action;
+  const messages = {
+    loading: {{ text_searching|json_encode|raw }},
+    empty: {{ text_no_matches|json_encode|raw }},
+    error: {{ text_search_error|json_encode|raw }},
+    details: {{ text_view_product|json_encode|raw }},
+    model: {{ text_model_label|json_encode|raw }}
+  };
+  const showMessage = (message, kind = '') => {
+    resultBox.replaceChildren();
+    const note = document.createElement('p');
+    note.className = `st-compat-message ${kind}`;
+    note.textContent = message;
+    resultBox.append(note);
+  };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!modelInput.value.trim() && !brandInput.value.trim()) {
+      modelInput.focus();
+      return;
+    }
+    const data = new FormData();
+    data.set('model', modelInput.value.trim());
+    data.set('brand', brandInput.value.trim());
+    submit.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    showMessage(messages.loading, 'is-loading');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      if (!response.ok) throw new Error('request_failed');
+      const payload = await response.json();
+      resultBox.replaceChildren();
+      if (!payload.matches?.length) {
+        showMessage(messages.empty);
+        return;
+      }
+      const results = document.createElement('div');
+      results.className = 'st-compat-match-list';
+      payload.matches.forEach((match) => {
+        const card = document.createElement('article');
+        card.className = 'st-compat-match';
+        const info = document.createElement('div');
+        const name = document.createElement('h3');
+        name.textContent = match.name;
+        const model = document.createElement('p');
+        model.textContent = `${messages.model}: ${match.model}`;
+        info.append(name, model);
+        if (match.price) {
+          const price = document.createElement('strong');
+          price.className = 'st-compat-price';
+          price.textContent = match.price;
+          info.append(price);
+        }
+        const link = document.createElement('a');
+        link.className = 'btn btn-primary';
+        link.href = match.href;
+        link.textContent = messages.details;
+        card.append(info, link);
+        results.append(card);
+      });
+      resultBox.append(results);
+    } catch {
+      showMessage(messages.error, 'is-error');
+    } finally {
+      submit.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+})();
+</script>
+{{ footer }}
