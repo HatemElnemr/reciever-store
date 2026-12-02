@@ -17,7 +17,10 @@ class Header extends \Opencart\System\Engine\Controller {
 		$data['lang'] = $this->language->get('code');
 		$data['direction'] = $this->language->get('direction');
 
-		$data['title'] = $this->document->getTitle();
+		$store_name = trim((string)$this->config->get('config_name'));
+		$page_title = trim($this->document->getTitle());
+		$data['title'] = $page_title && $page_title !== $store_name ? $page_title . ' | ' . $store_name : ($store_name ?: $page_title);
+		$data['store_name'] = $store_name;
 		$data['base'] = HTTP_SERVER;
 		$data['description'] = $this->document->getDescription();
 		$data['keywords'] = $this->document->getKeywords();
@@ -44,8 +47,6 @@ class Header extends \Opencart\System\Engine\Controller {
 		}
 
 		$this->load->language('common/header');
-		$data['store_name'] = $this->config->get('config_name');
-
 		if (!isset($this->request->get['user_token']) || !isset($this->session->data['user_token']) || ($this->request->get['user_token'] != $this->session->data['user_token'])) {
 			$data['logged'] = false;
 

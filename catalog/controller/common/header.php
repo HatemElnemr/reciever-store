@@ -33,7 +33,9 @@ class Header extends \Opencart\System\Engine\Controller {
 		$data['lang'] = $this->language->get('code');
 		$data['direction'] = $this->language->get('direction');
 
-		$data['title'] = $this->document->getTitle();
+		$store_name = trim((string)$this->config->get('config_name'));
+		$page_title = trim($this->document->getTitle());
+		$data['title'] = $page_title && $page_title !== $store_name ? $page_title . ' | ' . $store_name : ($store_name ?: $page_title);
 		$data['base'] = $this->config->get('config_url');
 		$data['description'] = $this->document->getDescription();
 		$data['keywords'] = $this->document->getKeywords();
@@ -50,7 +52,7 @@ class Header extends \Opencart\System\Engine\Controller {
 		$data['styles'] = $this->document->getStyles();
 		$data['scripts'] = $this->document->getScripts('header');
 
-		$data['name'] = $this->config->get('config_name');
+		$data['name'] = $store_name;
 
 		// Fav icon
 		if (is_file(DIR_IMAGE . $this->config->get('config_icon'))) {
