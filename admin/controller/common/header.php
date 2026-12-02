@@ -19,7 +19,7 @@ class Header extends \Opencart\System\Engine\Controller {
 
 		$store_name = trim((string)$this->config->get('config_name'));
 		$page_title = trim($this->document->getTitle());
-		$data['title'] = $page_title && $page_title !== $store_name ? $page_title . ' | ' . $store_name : ($store_name ?: $page_title);
+		$data['title'] =  $store_name;
 		$data['store_name'] = $store_name;
 		$data['base'] = HTTP_SERVER;
 		$data['description'] = $this->document->getDescription();

@@ -6,12 +6,32 @@ define('APPLICATION', 'Admin');
 $app_root = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 $app_url = rtrim(getenv('APP_URL') ?: 'http://localhost/opencart/reciever-store/', '/') . '/';
 $storage_path = getenv('OC_STORAGE_PATH') ?: ($app_root . 'system/storage/');
-$db_hostname = getenv('DB_HOSTNAME') ?: (getenv('MYSQLHOST') ?: 'localhost');
-$db_username = getenv('DB_USERNAME') ?: (getenv('MYSQLUSER') ?: 'root');
+$db_host_env = getenv('DB_HOSTNAME') ?: getenv('MYSQLHOST');
+$db_user_env = getenv('DB_USERNAME') ?: getenv('MYSQLUSER');
+$db_name_env = getenv('DB_DATABASE') ?: getenv('MYSQLDATABASE');
+$db_hostname = $db_host_env ?: 'localhost';
+$db_username = $db_user_env ?: 'root';
 $db_password = getenv('DB_PASSWORD');
 $db_password = ($db_password !== false) ? $db_password : (getenv('MYSQLPASSWORD') ?: '');
-$db_database = getenv('DB_DATABASE') ?: (getenv('MYSQLDATABASE') ?: 'reciever');
+$db_database = $db_name_env ?: 'reciever';
 $db_port = getenv('DB_PORT') ?: (getenv('MYSQLPORT') ?: '3306');
+
+if (getenv('RAILWAY_ENVIRONMENT') !== false) {
+	$missing_database_settings = [];
+	if (!$db_host_env) {
+		$missing_database_settings[] = 'DB_HOSTNAME';
+	}
+	if (!$db_user_env) {
+		$missing_database_settings[] = 'DB_USERNAME';
+	}
+	if (!$db_name_env) {
+		$missing_database_settings[] = 'DB_DATABASE';
+	}
+	if ($missing_database_settings) {
+		http_response_code(503);
+		exit('Railway database settings are missing: ' . implode(', ', $missing_database_settings) . '. Reference the matching MYSQLHOST, MYSQLUSER, and MYSQLDATABASE variables from your Railway MySQL service.');
+	}
+}
 
 // HTTP
 define('HTTP_SERVER', $app_url . 'admin/');

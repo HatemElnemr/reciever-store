@@ -157,7 +157,10 @@ header.st-header {
 .container.st-home { width: 100%; max-width: none; padding-inline: 0; }
 .st-content-module { width: min(1320px, 100%); margin-inline: auto; padding: 1rem clamp(1rem, 4vw, 3rem); }
 .st-home-hero { width: min(var(--ui-content-width), 100%); margin-inline: auto; padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3rem) 2rem; }
-.st-home-hero-copy { max-width: 760px; margin-bottom: 1.5rem; }
+.st-home-hero-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+.st-home-hero-copy { max-width: 760px; }
+.st-home-hero-media { min-width: 0; overflow: hidden; border: 1px solid var(--ui-line); border-radius: 1rem; background: var(--ui-surface); box-shadow: 0 10px 30px rgba(0,0,0,.26); }
+.st-home-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .st-home-hero-copy h1 { margin: 0 0 .9rem; font-size: clamp(2.1rem, 5vw, 4.2rem); }
 .st-home-hero-copy > p:last-child { max-width: 640px; margin: 0; color: var(--ui-muted); font-size: clamp(1rem, 1.6vw, 1.15rem); }
 .st-home-hero-inner { width: min(1120px, 100%); margin-inline: auto; }
@@ -532,6 +535,8 @@ a[href]:focus-visible, [role="button"]:focus-visible, summary:focus-visible {
 .st-button-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 @media (max-width: 767.98px) {
+  .st-home-hero-main { grid-template-columns: 1fr; gap: 1.5rem; }
+  .st-home-hero-media { max-width: 520px; }
   .st-header-inner { padding-inline: 1rem; }
   .st-profile-grid { grid-template-columns: minmax(0,1fr); }
   .st-profile-newsletter { grid-column: auto; }

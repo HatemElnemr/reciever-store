@@ -1,10 +1,15 @@
 {{ header }}
 <div class="container st-home">
   <section class="st-home-hero" aria-labelledby="home-title">
-    <div class="st-home-hero-copy">
-      <p class="st-eyebrow">{{ name }}</p>
-      <h1 id="home-title">{{ text_hero_title }}</h1>
-      <p>{{ text_hero_desc }}</p>
+    <div class="st-home-hero-main">
+      <div class="st-home-hero-copy">
+        <p class="st-eyebrow">{{ name }}</p>
+        <h1 id="home-title">{{ text_hero_title }}</h1>
+        <p>{{ text_hero_desc }}</p>
+      </div>
+      <div class="st-home-hero-media">
+        <img src="image/catalog/signaltech/receiver-4k.jpg" alt="{{ text_hero_title }}" width="1024" height="1024" fetchpriority="high"/>
+      </div>
     </div>
     <form id="compatibility-engine" class="st-compatibility" action="{{ compatibility_action }}" method="post" data-compatibility-form>
       <div class="st-compat-form">

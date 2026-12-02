@@ -28,7 +28,18 @@ class Image extends \Opencart\System\Engine\Model {
 	public function resize(string $filename, int $width, int $height): string {
 		$filename = html_entity_decode($filename, ENT_QUOTES, 'UTF-8');
 
-		if (!is_file(DIR_IMAGE . $filename) || substr(str_replace('\\', '/', realpath(DIR_IMAGE . $filename)), 0, strlen(DIR_IMAGE)) != DIR_IMAGE) {
+		$image_path = realpath(DIR_IMAGE . $filename);
+		$image_roots = [realpath(DIR_IMAGE), realpath(DIR_IMAGE . 'catalog')];
+		$image_allowed = false;
+
+		foreach ($image_roots as $image_root) {
+			if ($image_path && $image_root && str_starts_with($image_path, rtrim($image_root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR)) {
+				$image_allowed = true;
+				break;
+			}
+		}
+
+		if (!$image_path || !is_file(DIR_IMAGE . $filename) || !$image_allowed) {
 			return '';
 		}
 
