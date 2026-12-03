@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+.design-review/
 *.sql
 *.sql.gz
 *.dump

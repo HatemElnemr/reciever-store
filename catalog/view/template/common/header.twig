@@ -4,6 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#07101f">
   <title>{{ title }}</title>
   <base href="{{ base }}"/>
   {% if description %}
@@ -12,10 +13,9 @@
   {% if keywords %}
     <meta name="keywords" content="{{ keywords }}"/>
   {% endif %}
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="preload" href="catalog/view/stylesheet/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="catalog/view/stylesheet/fonts/plex-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="catalog/view/stylesheet/fonts/fonts.css" rel="stylesheet">
   <script src="{{ jquery }}" type="text/javascript"></script>
   {% if direction == 'rtl' %}
     <link href="catalog/view/stylesheet/bootstrap-rtl.css" rel="stylesheet">
@@ -26,113 +26,6 @@
     <link href="{{ icons }}" rel="stylesheet" type="text/css"/>
     <link href="{{ stylesheet }}" type="text/css" rel="stylesheet"/>
   {% endif %}
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          colors: {
-            "primary-fixed-dim": "#B6FF5C",
-            "primary-fixed": "#B6FF5C",
-            "on-secondary-fixed-variant": "#3d4756",
-            "on-error": "#0B0D12",
-            "on-secondary": "#27313f",
-            "surface-container": "#111827",
-            "primary-container": "#B6FF5C",
-            "secondary-fixed": "#d9e3f6",
-            "tertiary": "#ffffff",
-            "outline": "#9CA3AF",
-            "inverse-primary": "#B6FF5C",
-            "secondary-container": "#404a59",
-            "on-tertiary": "#680015",
-            "surface-container-high": "#182235",
-            "on-secondary-container": "#afb9cb",
-            "error-container": "#FF334F",
-            "outline-variant": "#1F2937",
-            "surface-variant": "#1F2937",
-            "surface-container-low": "#0e1420",
-            "tertiary-fixed-dim": "#ffb3b3",
-            "surface": "#111827",
-            "surface-bright": "#1F2937",
-            "tertiary-container": "#ffdad9",
-            "on-primary": "#0B0D12",
-            "on-background": "#F9FAFB",
-            "on-tertiary-container": "#ca0032",
-            "on-error-container": "#0B0D12",
-            "on-tertiary-fixed": "#400009",
-            "secondary": "#bdc7d9",
-            "inverse-on-surface": "#2e3036",
-            "surface-dim": "#0B0D12",
-            "error": "#FF334F",
-            "inverse-surface": "#e2e2e9",
-            "on-primary-fixed-variant": "#2f4f00",
-            "on-secondary-fixed": "#121c2a",
-            "on-primary-container": "#0B0D12",
-            "on-primary-fixed": "#0B0D12",
-            "background": "#111318",
-            "on-surface-variant": "#9CA3AF",
-            "on-tertiary-fixed-variant": "#920021",
-            "surface-container-lowest": "#0B0D12",
-            "surface-container-highest": "#1F2937",
-            "surface-tint": "#B6FF5C",
-            "primary": "#B6FF5C",
-            "secondary-fixed-dim": "#bdc7d9",
-            "tertiary-fixed": "#ffdad9",
-            "on-surface": "#F9FAFB"
-          },
-          borderRadius: {
-            "DEFAULT": "4px",
-            "btn": "4px",
-            "card": "8px",
-            "lg": "4px",
-            "xl": "8px",
-            "full": "9999px"
-          },
-          spacing: {
-            "margin-desktop": "3rem",
-            "margin-tablet": "2rem",
-            "space-sm": "0.5rem",
-            "gutter-desktop": "1.5rem",
-            "space-xl": "2.5rem",
-            "margin": "1rem",
-            "gutter": "1rem",
-            "space-md": "1rem",
-            "space-xs": "0.25rem",
-            "space-lg": "1.5rem"
-          },
-          fontFamily: {
-            "arabic": ["IBM Plex Sans Arabic", "sans-serif"],
-            "body-md": ["IBM Plex Sans", "sans-serif"],
-            "label-mono-lg": ["JetBrains Mono", "monospace"],
-            "label-mono-md": ["JetBrains Mono", "monospace"],
-            "headline-lg": ["IBM Plex Sans", "sans-serif"],
-            "headline-xl-mobile": ["IBM Plex Sans", "sans-serif"],
-            "headline-xl": ["IBM Plex Sans", "sans-serif"],
-            "label-mono-sm": ["JetBrains Mono", "monospace"],
-            "headline-md": ["IBM Plex Sans", "sans-serif"],
-            "body-sm": ["IBM Plex Sans", "sans-serif"],
-            "headline-lg-mobile": ["IBM Plex Sans", "sans-serif"],
-            "body-lg": ["IBM Plex Sans", "sans-serif"]
-          },
-          fontSize: {
-            "body-md": ["14px", { lineHeight: "22px", fontWeight: "400" }],
-            "label-mono-lg": ["15px", { lineHeight: "20px", fontWeight: "600" }],
-            "label-mono-md": ["13px", { lineHeight: "18px", fontWeight: "500" }],
-            "headline-lg": ["28px", { lineHeight: "40px", fontWeight: "600" }],
-            "headline-xl-mobile": ["26px", { lineHeight: "36px", fontWeight: "700" }],
-            "headline-xl": ["36px", { lineHeight: "48px", fontWeight: "700" }],
-            "label-mono-sm": ["11px", { lineHeight: "14px", fontWeight: "500" }],
-            "headline-md": ["20px", { lineHeight: "30px", fontWeight: "600" }],
-            "body-sm": ["12px", { lineHeight: "18px", fontWeight: "400" }],
-            "headline-lg-mobile": ["22px", { lineHeight: "32px", fontWeight: "600" }],
-            "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }]
-          }
-        }
-      }
-    };
-  </script>
   <script src="catalog/view/javascript/common.js" type="text/javascript"></script>
   {% if icon %}
     <link rel="icon" href="{{ icon }}" type="image/png">
@@ -151,33 +44,44 @@
     {{ analytic }}
   {% endfor %}
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+<body class="st-body">
+<a class="st-skip-link" href="#main-content">{{ text_skip_content }}</a>
 <div id="container">
   <div id="alert"></div>
-  <header class="st-header sticky top-0 z-50">
-    <div class="st-header-inner max-w-[1320px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-2.5 flex flex-col gap-2">
-      <div class="st-header-top flex items-center justify-between gap-space-md">
-        <a href="{{ home }}" class="st-brand flex items-center gap-2 shrink-0 no-underline">
-          <span class="st-brand-name">{{ name }}</span>
+  <header class="st-header">
+    <div class="st-header-inner">
+      <div class="st-header-top">
+        <a href="{{ home }}" class="st-brand">
+          <span class="st-brand-mark" aria-hidden="true">ST</span>
+          <span class="st-brand-text">
+            <span class="st-brand-name">{{ name }}</span>
+            <span class="st-brand-tagline">{{ text_tagline }}</span>
+          </span>
         </a>
 
-        <div class="flex items-center flex-1 max-w-xl mx-space-md st-header-search">
+        <div class="st-header-search">
           {{ search }}
         </div>
 
-        <div class="st-header-actions flex items-center gap-2 shrink-0">
-          {{ language }}
+        <div class="st-header-actions">
+          <button type="button" class="st-icon-button st-menu-toggle" data-st-menu-toggle aria-controls="st-header-nav" aria-expanded="false">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            <span class="st-visually-hidden">{{ text_menu }}</span>
+          </button>
 
-          <a href="{{ wishlist }}" id="wishlist-total" title="{{ text_wishlist }}" class="relative p-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container no-underline flex items-center justify-center border border-surface-container-highest">
-            <span class="material-symbols-outlined text-lg">favorite</span>
+          {{ language }}
+          {{ currency }}
+
+          <a href="{{ wishlist }}" id="wishlist-total" class="st-icon-button" title="{{ text_wishlist }}" aria-label="{{ text_wishlist }}">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
             {% if wishlist_count %}<span class="st-count">{{ wishlist_count }}</span>{% endif %}
           </a>
 
           <div id="cart">{{ cart }}</div>
 
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false" class="st-account-trigger w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary flex items-center justify-center border border-surface-container-highest cursor-pointer" title="{{ text_account }}">
-              <span class="material-symbols-outlined text-lg">person</span>
+          <div class="dropdown st-account">
+            <button type="button" data-bs-toggle="dropdown" aria-expanded="false" class="st-icon-button st-account-trigger" title="{{ text_account }}" aria-label="{{ text_account }}">
+              <span class="material-symbols-outlined" aria-hidden="true">person</span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
               {% if not logged %}
@@ -195,9 +99,9 @@
         </div>
       </div>
 
-      <div class="st-header-nav border-t border-surface-container-highest/60 pt-1.5">
+      <div class="st-header-nav" id="st-header-nav">
         {{ menu }}
       </div>
     </div>
   </header>
-  <main class="w-full bg-surface">
+  <main class="st-main" id="main-content">

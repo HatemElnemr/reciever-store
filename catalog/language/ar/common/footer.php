@@ -19,4 +19,6 @@ $_['text_order']        = 'طلباتي';
 $_['text_wishlist']     = 'قائمة المفضلة';
 $_['text_newsletter']   = 'القائمة البريدية';
 $_['text_powered']      = '%s &copy; %s';
+$_['text_tagline']      = 'رسيفرات، ريموتات وإكسسوارات إشارات';
+$_['text_whatsapp']     = 'تواصل معنا على واتساب';
 

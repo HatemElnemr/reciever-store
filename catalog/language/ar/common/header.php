@@ -13,4 +13,7 @@ $_['text_transaction']   = 'رصيدي';
 $_['text_download']      = 'الملفات الرقمية';
 $_['text_logout']        = 'تسجيل الخروج';
 $_['text_checkout']      = 'صفحة الدفع';
+$_['text_menu']          = 'القائمة';
+$_['text_skip_content']  = 'تخطي إلى المحتوى';
+$_['text_tagline']       = 'رسيفرات، ريموتات وإكسسوارات إشارات';
 

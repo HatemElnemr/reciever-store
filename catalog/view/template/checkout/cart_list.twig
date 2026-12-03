@@ -93,7 +93,10 @@
     <div class="col text-end"><a href="{{ checkout }}" class="btn btn-primary">{{ button_checkout }}</a></div>
   </div>
 {% else %}
-  <h1>{{ heading_title }}</h1>
-  <p>{{ text_no_results }}</p>
-  <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+  <div class="st-empty-state st-cart-empty-state">
+    <span class="st-empty-icon material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+    <h1>{{ heading_title }}</h1>
+    <p>{{ text_no_results }}</p>
+    <a href="{{ continue }}" class="st-primary-button">{{ button_continue }}</a>
+  </div>
 {% endif %}

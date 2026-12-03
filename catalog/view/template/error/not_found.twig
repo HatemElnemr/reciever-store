@@ -1,16 +1,24 @@
 {{ header }}
-<div id="error-not-found" class="container">
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  <div class="row">{{ column_left }}
-    <div id="content" class="col">{{ content_top }}
-      <h1>{{ heading_title }}</h1>
-      <p>{{ text_error }}</p>
-      <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
+<div id="error-not-found" class="st-catalog-page">
+  <div class="st-container">
+    <ul class="breadcrumb">
+      {% for breadcrumb in breadcrumbs %}
+        <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+      {% endfor %}
+    </ul>
+    <div class="row">{{ column_left }}
+      <div id="content" class="col">{{ content_top }}
+        <div class="st-empty-state">
+          <span class="st-empty-icon material-symbols-outlined" aria-hidden="true">search</span>
+          <span class="st-error-code" aria-hidden="true">404</span>
+          <h1>{{ heading_title }}</h1>
+          <p>{{ text_error }}</p>
+          <a href="{{ continue }}" class="st-primary-button">{{ button_continue }}</a>
+        </div>
+        {{ content_bottom }}
+      </div>
+      {{ column_right }}
+    </div>
+  </div>
 </div>
 {{ footer }}

@@ -16,6 +16,9 @@ class Footer extends \Opencart\System\Engine\Controller {
 	public function index(): string {
 		$this->load->language('common/footer');
 
+		$data['name'] = $this->config->get('config_name');
+		$data['telephone'] = $this->config->get('config_telephone');
+
 		// Article
 		$this->load->model('cms/article');
 
@@ -39,6 +42,7 @@ class Footer extends \Opencart\System\Engine\Controller {
 		}
 
 		$data['contact'] = $this->url->link('information/contact', 'language=' . $this->config->get('config_language'));
+		$data['home'] = $this->url->link('common/home', 'language=' . $this->config->get('config_language'));
 		$data['return'] = $this->url->link('account/returns.add', 'language=' . $this->config->get('config_language'));
 
 		if ($this->config->get('config_gdpr_id')) {

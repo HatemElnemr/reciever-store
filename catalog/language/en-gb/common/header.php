@@ -10,3 +10,6 @@ $_['text_transaction']   = 'Transactions';
 $_['text_download']      = 'Downloads';
 $_['text_logout']        = 'Logout';
 $_['text_checkout']      = 'Checkout';
+$_['text_menu']          = 'Menu';
+$_['text_skip_content']  = 'Skip to content';
+$_['text_tagline']       = 'Receivers, remotes & signal accessories';

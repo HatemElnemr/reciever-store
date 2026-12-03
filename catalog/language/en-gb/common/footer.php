@@ -16,3 +16,5 @@ $_['text_order']        = 'Order History';
 $_['text_wishlist']     = 'Wish List';
 $_['text_newsletter']   = 'Newsletter';
 $_['text_powered']      = '%s &copy; %s';
+$_['text_tagline']      = 'Receivers, remotes & signal accessories';
+$_['text_whatsapp']     = 'Contact us on WhatsApp';
