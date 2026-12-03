@@ -1,38 +1,30 @@
-<article class="st-card bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between hover:bg-surface-container transition-all group border border-surface-container-highest h-full">
-  <div class="flex flex-col gap-space-sm">
-    {% if model is defined and model %}
-      <div class="flex items-center justify-between gap-2">
-        <span class="font-label-mono-sm text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">{{ model }}</span>
-        {% if quantity is defined %}
-          {% if quantity <= 0 %}
-            <span class="font-label-mono-sm px-2 py-0.5 rounded bg-error-container text-error flex items-center gap-1 font-semibold">غير متوفر</span>
-          {% elseif quantity <= 5 %}
-            <span class="font-label-mono-sm px-2 py-0.5 rounded bg-error-container text-error flex items-center gap-1 font-semibold">
-              <span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
-              <span>متبقي {{ quantity }}</span>
-            </span>
-          {% else %}
-            <span class="font-label-mono-sm px-2 py-0.5 rounded bg-primary-fixed/10 text-primary-fixed flex items-center gap-1 font-semibold">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>
-              <span>متوفر</span>
-            </span>
-          {% endif %}
-        {% endif %}
-      </div>
+<article class="st-product-card">
+  <div class="st-product-badges">
+    {% if special %}<span class="st-badge st-badge--sale">{{ text_sale }}</span>{% endif %}
+    {% if quantity is defined %}
+      {% if quantity <= 0 %}
+        <span class="st-badge st-badge--out">{{ text_out_of_stock }}</span>
+      {% elseif quantity <= 5 %}
+        <span class="st-badge st-badge--low">{{ text_low_stock|format(quantity) }}</span>
+      {% else %}
+        <span class="st-badge st-badge--in">{{ text_in_stock }}</span>
+      {% endif %}
     {% endif %}
+  </div>
 
-    <a href="{{ href }}" class="relative w-full h-48 bg-surface-container-lowest rounded-lg overflow-hidden flex items-center justify-center p-2 no-underline">
-      <img src="{{ thumb }}" alt="{{ name }}" title="{{ name }}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"/>
-    </a>
+  <a href="{{ href }}" class="st-product-media">
+    <img src="{{ thumb }}" alt="{{ name }}" title="{{ name }}" loading="lazy" width="400" height="400"/>
+  </a>
 
-    <h4 class="font-headline-md text-base text-primary font-bold line-clamp-2 m-0">
-      <a href="{{ href }}" class="text-primary no-underline hover:text-primary-fixed">{{ name }}</a>
-    </h4>
-
-    <p class="font-body-sm text-on-surface-variant m-0 line-clamp-2">{{ description }}</p>
+  <div class="st-product-body">
+    {% if model is defined and model %}
+      <p class="st-product-model">{{ model }}</p>
+    {% endif %}
+    <h3 class="st-product-title"><a href="{{ href }}">{{ name }}</a></h3>
+    {% if description %}<p class="st-product-description">{{ description }}</p>{% endif %}
 
     {% if review_status and rating %}
-      <div class="rating text-primary-fixed text-xs">
+      <div class="rating st-product-rating" aria-label="{{ rating }}/5">
         {% for i in 1..5 %}
           {% if rating < i %}
             <span class="fa-stack"><i class="fa-regular fa-star fa-stack-1x"></i></span>
@@ -44,32 +36,36 @@
     {% endif %}
   </div>
 
-  <div class="pt-space-md mt-space-sm flex items-center justify-between gap-2">
-    <div class="flex flex-col">
+  <div class="st-product-footer">
+    <div class="st-product-prices">
       {% if price %}
-        <div class="flex items-center gap-2">
-          {% if not special %}
-            <span class="font-headline-md text-primary font-bold">{{ price }}</span>
-          {% else %}
-            <span class="font-headline-md text-primary font-bold">{{ special }}</span>
-            <span class="font-label-mono-sm text-outline line-through">{{ price }}</span>
-          {% endif %}
-        </div>
-        {% if tax %}
-          <span class="font-label-mono-sm text-on-surface-variant text-[10px]">{{ text_tax }} {{ tax }}</span>
+        {% if not special %}
+          <strong>{{ price }}</strong>
+        {% else %}
+          <strong>{{ special }}</strong>
+          <del>{{ price }}</del>
         {% endif %}
+        {% if tax %}<span>{{ text_tax }} {{ tax }}</span>{% endif %}
       {% endif %}
     </div>
 
-    <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="flex items-center gap-1">
-      <button type="submit" formaction="{{ cart_add }}" data-bs-toggle="tooltip" title="{{ button_cart }}" class="px-space-sm py-2 bg-primary-fixed text-on-primary-fixed font-headline-md text-xs font-bold rounded flex items-center gap-1 hover:bg-primary-fixed-dim transition-colors shadow border-0 cursor-pointer">
-        <span class="material-symbols-outlined text-base">shopping_cart</span>
+    <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="st-product-actions">
+      {% if quantity is not defined or quantity > 0 %}
+        <button type="submit" formaction="{{ cart_add }}" class="st-product-add" title="{{ button_cart }}">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span>{{ button_cart }}</span>
+        </button>
+      {% else %}
+        <button type="button" class="st-product-add" disabled>
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span>{{ text_out_of_stock }}</span>
+        </button>
+      {% endif %}
+      <button type="submit" formaction="{{ wishlist_add }}" data-bs-toggle="tooltip" class="st-icon-button" title="{{ button_wishlist }}" aria-label="{{ button_wishlist }}">
+        <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
       </button>
-      <button type="submit" formaction="{{ wishlist_add }}" data-bs-toggle="tooltip" title="{{ button_wishlist }}" class="p-2 bg-surface-container-high text-on-surface-variant hover:text-primary-fixed rounded border border-surface-container-highest cursor-pointer">
-        <span class="material-symbols-outlined text-base">favorite</span>
-      </button>
-      <button type="submit" formaction="{{ compare_add }}" data-bs-toggle="tooltip" title="{{ button_compare }}" class="p-2 bg-surface-container-high text-on-surface-variant hover:text-primary-fixed rounded border border-surface-container-highest cursor-pointer">
-        <span class="material-symbols-outlined text-base">compare_arrows</span>
+      <button type="submit" formaction="{{ compare_add }}" data-bs-toggle="tooltip" class="st-icon-button" title="{{ button_compare }}" aria-label="{{ button_compare }}">
+        <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
       </button>
       <input type="hidden" name="product_id" value="{{ product_id }}"/>
       <input type="hidden" name="quantity" value="{{ minimum }}"/>

@@ -1,9 +1,10 @@
 {% if languages|length > 1 %}
   <form id="form-language" action="{{ action }}" method="post" data-oc-toggle="ajax">
     <div class="dropdown">
-      <button type="button" data-bs-toggle="dropdown" aria-expanded="false" class="st-language-trigger" style="background-color: var(--ui-surface); border-color: var(--card-border);" aria-label="{{ text_language }}: {{ name }}">
+      <button type="button" data-bs-toggle="dropdown" aria-expanded="false" class="st-language-trigger">
         <span class="material-symbols-outlined" aria-hidden="true">translate</span>
         <span class="st-language-code">{{ code|slice(0, 2)|upper }}</span>
+        <span class="st-visually-hidden">{{ text_language }}: {{ name }}</span>
       </button>
       <ul class="dropdown-menu dropdown-menu-end st-language-menu">
         {% for language in languages %}

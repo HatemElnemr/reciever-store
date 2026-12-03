@@ -116,9 +116,15 @@ class Home extends \Opencart\System\Engine\Controller {
 
 		$data['cart'] = $this->url->link('common/cart.info', 'language=' . $this->config->get('config_language'));
 		$data['cart_add'] = $this->url->link('checkout/cart.add', 'language=' . $this->config->get('config_language'));
+		$data['wishlist_add'] = $this->url->link('account/wishlist.add', 'language=' . $this->config->get('config_language'));
+		$data['compare_add'] = $this->url->link('product/compare.add', 'language=' . $this->config->get('config_language'));
 		$data['compatibility_action'] = $this->url->link('common/home.compatibility', 'language=' . $this->config->get('config_language'));
 		$data['search_url'] = $this->url->link('product/search', 'language=' . $this->config->get('config_language'));
 		$data['contact'] = $this->url->link('information/contact', 'language=' . $this->config->get('config_language'));
+		// Quick-search chips use model families that exist in the demo catalog,
+		// so every chip returns a real result. Keep them in Latin script because
+		// they are product/model identifiers in both languages.
+		$data['brand_chips'] = ['4K', 'HD', 'USB', 'RF'];
 
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['column_right'] = $this->load->controller('common/column_right');

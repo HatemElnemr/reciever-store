@@ -15,7 +15,7 @@ $_['decimal_point']         = '.';
 $_['thousand_point']        = ',';
 
 // Text
-$_['text_home']             = '<i class="fas fa-home"></i>';
+$_['text_home']             = '<i class="fas fa-home" aria-hidden="true"></i><span class="st-visually-hidden">الرئيسية</span>';
 $_['text_yes']              = 'نعم';
 $_['text_no']               = 'لا';
 $_['text_none']             = ' --- لا يوجد --- ';

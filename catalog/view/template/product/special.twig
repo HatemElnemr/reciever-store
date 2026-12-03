@@ -1,7 +1,7 @@
 {{ header }}
-<div id="product-special" class="w-full bg-surface text-on-surface py-space-lg">
-  <div class="max-w-[1440px] mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex flex-col gap-space-lg">
-    <ul class="breadcrumb m-0">
+<div id="product-special" class="st-catalog-page">
+  <div class="st-container">
+    <ul class="breadcrumb">
       {% for breadcrumb in breadcrumbs %}
         <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
       {% endfor %}
@@ -9,40 +9,39 @@
 
     <div class="row">
       {{ column_left }}
-      <div id="content" class="col flex flex-col gap-space-lg">
+      <div id="content" class="col">
         {{ content_top }}
 
-        <div class="bg-surface-container-low rounded-xl p-space-md lg:p-space-lg border border-surface-container-highest flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="font-label-mono-sm text-primary-fixed-dim uppercase tracking-wider">SPECIAL OFFERS // HARDWARE DEALS</span>
-            <h1 class="font-headline-lg text-primary font-bold m-0 mt-1">{{ heading_title }}</h1>
+        <header class="st-page-hero">
+          <div class="st-page-hero-copy">
+            <h1>{{ heading_title }}</h1>
           </div>
           {% if products %}
-            <a href="{{ compare }}" id="compare-total" class="px-space-md py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary font-body-sm font-semibold flex items-center gap-2 no-underline border border-surface-container-highest">
-              <span class="material-symbols-outlined text-base text-primary-fixed">compare_arrows</span>
+            <a href="{{ compare }}" id="compare-total" class="st-compare-link">
+              <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
               <span>{{ text_compare }}</span>
             </a>
           {% endif %}
-        </div>
+        </header>
 
         {% if products %}
-          <div id="display-control" class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low rounded-xl p-space-sm border border-surface-container-highest">
-            <div class="btn-group d-none d-md-inline-flex">
-              <button type="button" id="button-list" class="btn btn-sm btn-dark border-surface-container-highest" data-bs-toggle="tooltip" title="{{ button_list }}"><i class="fa-solid fa-table-list"></i></button>
-              <button type="button" id="button-grid" class="btn btn-sm btn-dark border-surface-container-highest" data-bs-toggle="tooltip" title="{{ button_grid }}"><i class="fa-solid fa-table-cells"></i></button>
+          <div id="display-control" class="st-catalog-toolbar">
+            <div class="st-view-toggle btn-group d-none d-md-inline-flex">
+              <button type="button" id="button-list" class="btn btn-dark" data-bs-toggle="tooltip" title="{{ button_list }}"><i class="fa-solid fa-table-list" aria-hidden="true"></i><span class="st-visually-hidden">{{ button_list }}</span></button>
+              <button type="button" id="button-grid" class="btn btn-dark" data-bs-toggle="tooltip" title="{{ button_grid }}"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span class="st-visually-hidden">{{ button_grid }}</span></button>
             </div>
-            <div class="flex flex-wrap items-center gap-space-sm">
-              <div class="flex items-center gap-2">
-                <label for="input-sort" class="font-body-sm text-on-surface-variant whitespace-nowrap">{{ text_sort }}</label>
-                <select id="input-sort" class="form-select form-select-sm bg-surface-container-lowest border-surface-container-highest text-primary" onchange="location = this.value;">
+            <div class="st-toolbar-fields">
+              <div class="st-toolbar-field">
+                <label for="input-sort">{{ text_sort }}</label>
+                <select id="input-sort" class="form-select form-select-sm" onchange="location = this.value;">
                   {% for sorts in sorts %}
                     <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
                   {% endfor %}
                 </select>
               </div>
-              <div class="flex items-center gap-2">
-                <label for="input-limit" class="font-body-sm text-on-surface-variant whitespace-nowrap">{{ text_limit }}</label>
-                <select id="input-limit" class="form-select form-select-sm bg-surface-container-lowest border-surface-container-highest text-primary" onchange="location = this.value;">
+              <div class="st-toolbar-field">
+                <label for="input-limit">{{ text_limit }}</label>
+                <select id="input-limit" class="form-select form-select-sm" onchange="location = this.value;">
                   {% for limits in limits %}
                     <option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>
                   {% endfor %}
@@ -51,20 +50,21 @@
             </div>
           </div>
 
-          <div id="product-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+          <div id="product-list" class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
             {% for product in products %}
               <div class="col">{{ product }}</div>
             {% endfor %}
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-space-sm">
+          <div class="st-results-bar">
             <div>{{ pagination }}</div>
-            <div class="font-label-mono-sm text-on-surface-variant">{{ results }}</div>
+            <div class="st-results-text">{{ results }}</div>
           </div>
         {% else %}
-          <div class="bg-surface-container-low rounded-xl p-space-xl border border-surface-container-highest text-center flex flex-col items-center gap-space-md">
-            <p class="font-body-md text-on-surface-variant m-0">{{ text_no_results }}</p>
-            <a href="{{ continue }}" class="px-space-lg py-2 bg-primary-fixed text-on-primary-fixed font-headline-md text-xs font-bold rounded no-underline hover:bg-primary-fixed-dim">{{ button_continue }}</a>
+          <div class="st-empty-state">
+            <span class="st-empty-icon material-symbols-outlined" aria-hidden="true">search</span>
+            <h2>{{ text_no_results }}</h2>
+            <a href="{{ continue }}" class="st-primary-button">{{ button_continue }}</a>
           </div>
         {% endif %}
 

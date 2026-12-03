@@ -1,61 +1,172 @@
 {{ header }}
-<div class="container st-home">
-  <section class="st-home-hero" aria-labelledby="home-title">
-    <div class="st-home-hero-main">
-      <div class="st-home-hero-copy">
-        <p class="st-eyebrow">{{ name }}</p>
+<div class="st-home">
+  <section class="st-hero" aria-labelledby="home-title">
+    <div class="st-hero-inner">
+      <div class="st-hero-copy">
+        <p class="st-eyebrow"><span class="material-symbols-outlined" aria-hidden="true">verified</span>{{ text_hero_badge }}</p>
         <h1 id="home-title">{{ text_hero_title }}</h1>
-        <p>{{ text_hero_desc }}</p>
+        <p class="st-hero-desc">{{ text_hero_desc }}</p>
+        <p class="st-engine-status" aria-hidden="true">{{ text_engine_status }}<span></span>{{ text_db_models }}</p>
       </div>
-      <div class="st-home-hero-media">
+      <div class="st-hero-media">
         <img src="image/catalog/signaltech/receiver-4k.jpg" alt="{{ text_hero_title }}" width="1024" height="1024" fetchpriority="high"/>
+        <span class="st-hero-media-glow" aria-hidden="true"></span>
       </div>
     </div>
-    <form id="compatibility-engine" class="st-compatibility" action="{{ compatibility_action }}" method="post" data-compatibility-form>
-      <div class="st-compat-form">
-        <label class="st-compat-model">
-          <span>{{ text_model_label }}</span>
-          <input type="search" name="model" autocomplete="off" placeholder="{{ text_model_label }}" aria-describedby="compatibility-help"/>
-        </label>
-        <details class="st-brand-option">
-          <summary>{{ text_brand_disclosure }}</summary>
-          <label>
-            <span>{{ text_brand_label }}</span>
-            <input type="search" name="brand" autocomplete="off" placeholder="{{ text_brand_placeholder }}"/>
+
+    <div class="st-hero-search">
+      <form id="compatibility-engine" class="st-compat-card" action="{{ compatibility_action }}" method="post" data-compatibility-form>
+        <div class="st-compat-head">
+          <h2>{{ text_model_label }}</h2>
+          <p>{{ text_brand_placeholder }}</p>
+        </div>
+        <div class="st-compat-form">
+          <label class="st-compat-model" for="compatibility-model">
+            <span class="st-field-label">{{ text_model_label }}</span>
+            <span class="st-input-wrap">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input id="compatibility-model" type="search" name="model" autocomplete="off" placeholder="{{ text_model_label }}" aria-describedby="compatibility-help"/>
+            </span>
           </label>
-        </details>
-        <button class="btn btn-primary st-compat-submit" type="submit"><span>{{ text_compatibility_submit }}</span></button>
-      </div>
-      <p id="compatibility-help" class="st-compat-help">{{ text_hero_desc }}</p>
-      <div class="st-compat-results" data-compatibility-results aria-live="polite" aria-atomic="true"></div>
-    </form>
+          <button class="st-primary-button st-compat-submit" type="submit">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            <span>{{ text_compatibility_submit }}</span>
+          </button>
+        </div>
+
+        <div class="st-brand-row">
+          <details class="st-brand-option">
+            <summary>{{ text_brand_disclosure }}<span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+            <label>
+              <span class="st-visually-hidden">{{ text_brand_label }}</span>
+              <input type="search" name="brand" autocomplete="off" placeholder="{{ text_brand_placeholder }}"/>
+            </label>
+          </details>
+          <div class="st-brand-chips">
+            <span class="st-brand-chips-label">{{ text_quick_brand_label }}</span>
+            {% for chip in brand_chips %}
+              <button type="button" class="st-chip" data-brand-chip="{{ chip }}">{{ chip }}</button>
+            {% endfor %}
+          </div>
+        </div>
+
+        <p id="compatibility-help" class="st-compat-help">{{ text_trust_inspection }}</p>
+        <div class="st-compat-results" data-compatibility-results aria-live="polite" aria-atomic="true"></div>
+      </form>
+    </div>
   </section>
 
-  {% if categories %}
-    <section class="st-home-section" aria-labelledby="categories-title">
-      <div class="st-section-heading"><h2 id="categories-title">{{ text_categories }}</h2><span>{{ total_products }}</span></div>
-      <div class="st-category-links">
-        {% for category in categories %}<a class="st-category-link" href="{{ category.href }}"><span>{{ category.name }}</span><span>{{ category.total }}</span></a>{% endfor %}
+  <section class="st-trust" aria-label="{{ text_trust_label }}">
+    <div class="st-trust-inner">
+      <div class="st-trust-item">
+        <span class="st-trust-icon material-symbols-outlined" aria-hidden="true">shield</span>
+        <div><strong>{{ text_trust_inspection }}</strong><span>{{ text_accuracy }}</span></div>
+      </div>
+      <div class="st-trust-item">
+        <span class="st-trust-icon material-symbols-outlined" aria-hidden="true">verified</span>
+        <div><strong>{{ text_accuracy }}</strong><span>{{ text_protocols }}</span></div>
+      </div>
+      <div class="st-trust-item">
+        <span class="st-trust-icon material-symbols-outlined" aria-hidden="true">check_circle</span>
+        <div><strong>{{ text_db_models }}</strong><span>{{ text_hero_badge }}</span></div>
+      </div>
+    </div>
+  </section>
+
+  {% set visible_categories = categories|filter(category => category.total > 0) %}
+  {% if visible_categories %}
+    <section class="st-section" aria-labelledby="categories-title">
+      <div class="st-section-heading">
+        <div>
+          <p class="st-eyebrow">{{ text_categories }}</p>
+          <h2 id="categories-title">{{ text_categories }}</h2>
+        </div>
+        <a class="st-text-link" href="{{ search_url }}">{{ text_browse_catalog }}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="st-category-grid">
+        {% for category in visible_categories %}
+          {% if 'ريموت' in category.name or 'تحكم' in category.name or 'remote' in category.name|lower %}
+            {% set category_icon = 'settings_remote' %}
+          {% elseif 'استقبال' in category.name or 'رسيفر' in category.name or 'receiver' in category.name|lower %}
+            {% set category_icon = 'satellite_alt' %}
+          {% elseif 'IR' in category.name or 'RF' in category.name or 'إشار' in category.name %}
+            {% set category_icon = 'router' %}
+          {% elseif 'كابل' in category.name or 'cable' in category.name|lower %}
+            {% set category_icon = 'cable' %}
+          {% else %}
+            {% set category_icon = 'category' %}
+          {% endif %}
+          <a class="st-category-tile" href="{{ category.href }}">
+            <span class="st-category-icon material-symbols-outlined" aria-hidden="true">{{ category_icon }}</span>
+            <span class="st-category-copy">
+              <strong>{{ category.name }}</strong>
+              <span>{{ category.total }} {{ text_product_count }}</span>
+            </span>
+            <span class="st-category-arrow material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </a>
+        {% endfor %}
       </div>
     </section>
   {% endif %}
 
   {% if products %}
-    <section class="st-home-section" aria-labelledby="featured-title">
-      <div class="st-section-heading"><h2 id="featured-title">{{ text_featured_products }}</h2><a href="{{ search_url }}">{{ text_browse_catalog }}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
-      <div class="st-home-products">
+    <section class="st-section" aria-labelledby="featured-title">
+      <div class="st-section-heading">
+        <div>
+          <p class="st-eyebrow">{{ text_products }}</p>
+          <h2 id="featured-title">{{ text_featured_products }}</h2>
+        </div>
+        <a class="st-text-link" href="{{ search_url }}">{{ text_browse_catalog }}<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="st-product-grid">
         {% for product in products %}
-          <article class="st-home-product">
-            <a class="st-home-product-image" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" loading="lazy" width="400" height="400"/></a>
-            <div class="st-home-product-content">
+          <article class="st-product-card">
+            <div class="st-product-badges">
+              {% if product.special %}<span class="st-badge st-badge--sale">{{ text_special_offer }}</span>{% endif %}
+              {% if product.quantity <= 0 %}
+                <span class="st-badge st-badge--out">{{ text_out_of_stock }}</span>
+              {% elseif product.quantity <= 5 %}
+                <span class="st-badge st-badge--low">{{ text_low_stock|format(product.quantity) }}</span>
+              {% else %}
+                <span class="st-badge st-badge--in">{{ text_in_stock }}</span>
+              {% endif %}
+            </div>
+            <a class="st-product-media" href="{{ product.href }}">
+              <img src="{{ product.thumb }}" alt="{{ product.name }}" loading="lazy" width="400" height="400"/>
+            </a>
+            <div class="st-product-body">
               <p class="st-product-model">{{ text_model_label }}: {{ product.model }}</p>
-              <h3><a href="{{ product.href }}">{{ product.name }}</a></h3>
-              {% if product.tech_specs %}<ul class="st-product-specs">{% for spec in product.tech_specs %}<li><span>{{ spec.name }}</span><strong>{{ spec.text }}</strong></li>{% endfor %}</ul>{% endif %}
+              <h3 class="st-product-title"><a href="{{ product.href }}">{{ product.name }}</a></h3>
+              {% if product.tech_specs %}
+                <ul class="st-product-specs">{% for spec in product.tech_specs %}<li><span>{{ spec.name }}</span><strong>{{ spec.text }}</strong></li>{% endfor %}</ul>
+              {% endif %}
               <p class="st-product-description">{{ product.description }}</p>
-              <div class="st-home-product-bottom">
-                <div class="st-product-prices">{% if product.special %}<del>{{ product.price }}</del><strong>{{ product.special }}</strong>{% elseif product.price %}<strong>{{ product.price }}</strong>{% endif %}<span class="{% if product.quantity > 0 %}is-available{% else %}is-out-of-stock{% endif %}">{% if product.quantity > 0 %}{{ text_in_stock }}{% else %}{{ text_out_of_stock }}{% endif %}</span></div>
-                {% if product.quantity > 0 %}<form action="{{ cart_add }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="st-home-add-form"><input type="hidden" name="product_id" value="{{ product.product_id }}"/><input type="hidden" name="quantity" value="{{ product.minimum }}"/><button class="btn btn-primary st-add-button" type="submit"><span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span><span class="st-button-label">{{ text_add_to_cart }}</span></button></form>{% endif %}
+            </div>
+            <div class="st-product-footer">
+              <div class="st-product-prices">
+                {% if product.special %}<del>{{ product.price }}</del><strong>{{ product.special }}</strong>{% elseif product.price %}<strong>{{ product.price }}</strong>{% endif %}
               </div>
+              <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="st-product-actions">
+                {% if product.quantity > 0 %}
+                  <button type="submit" formaction="{{ cart_add }}" class="st-product-add">
+                    <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                    <span>{{ text_add_to_cart }}</span>
+                  </button>
+                {% else %}
+                  <button type="button" class="st-product-add" disabled>
+                    <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                    <span>{{ text_out_of_stock }}</span>
+                  </button>
+                {% endif %}
+                <button type="submit" formaction="{{ wishlist_add }}" class="st-icon-button" title="{{ text_wishlist_add }}" aria-label="{{ text_wishlist_add }}">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+                <button type="submit" formaction="{{ compare_add }}" class="st-icon-button" title="{{ text_compare_add }}" aria-label="{{ text_compare_add }}">
+                  <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
+                </button>
+                <input type="hidden" name="product_id" value="{{ product.product_id }}"/>
+                <input type="hidden" name="quantity" value="{{ product.minimum }}"/>
+              </form>
             </div>
           </article>
         {% endfor %}
@@ -86,6 +197,12 @@
     note.textContent = message;
     resultBox.append(note);
   };
+  form.querySelectorAll('[data-brand-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      modelInput.value = chip.dataset.brandChip || '';
+      form.requestSubmit();
+    });
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!modelInput.value.trim() && !brandInput.value.trim()) {
@@ -125,7 +242,7 @@
           info.append(price);
         }
         const link = document.createElement('a');
-        link.className = 'btn btn-primary';
+        link.className = 'st-primary-button';
         link.href = match.href;
         link.textContent = messages.details;
         card.append(info, link);
