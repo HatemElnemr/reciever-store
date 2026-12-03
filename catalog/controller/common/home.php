@@ -121,8 +121,10 @@ class Home extends \Opencart\System\Engine\Controller {
 		$data['compatibility_action'] = $this->url->link('common/home.compatibility', 'language=' . $this->config->get('config_language'));
 		$data['search_url'] = $this->url->link('product/search', 'language=' . $this->config->get('config_language'));
 		$data['contact'] = $this->url->link('information/contact', 'language=' . $this->config->get('config_language'));
-		// Quick-search chips. Brand names stay in Latin script in both languages.
-		$data['brand_chips'] = ['Samsung', 'HTC', 'Canon', 'Nikon'];
+		// Quick-search chips use model families that exist in the demo catalog,
+		// so every chip returns a real result. Keep them in Latin script because
+		// they are product/model identifiers in both languages.
+		$data['brand_chips'] = ['4K', 'HD', 'USB', 'RF'];
 
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['column_right'] = $this->load->controller('common/column_right');

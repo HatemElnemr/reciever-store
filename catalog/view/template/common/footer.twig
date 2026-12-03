@@ -77,6 +77,22 @@
     });
   }
 
+  document.querySelectorAll('[data-st-category-toggle]').forEach((button) => {
+    const menu = button.parentElement.querySelector('.st-nav-menu');
+    if (!menu) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('show', open);
+    });
+    document.addEventListener('click', (event) => {
+      if (!button.parentElement.contains(event.target)) {
+        button.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('show');
+      }
+    });
+  });
+
   const sticky = document.querySelector('[data-sticky-cart]');
   const buyBox = document.querySelector('.st-product-buy');
   if (sticky && buyBox) {

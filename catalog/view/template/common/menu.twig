@@ -5,9 +5,9 @@
 <nav class="st-navigation" aria-label="{{ text_category }}">
   <a class="st-nav-link{% if is_home %} is-active{% endif %}" href="{{ home }}"{% if is_home %} aria-current="page"{% endif %}>{{ text_home }}</a>
 
-  {% if categories %}
+  {# {% if categories %}
     <div class="dropdown st-nav-dropdown">
-      <button type="button" class="st-nav-link st-nav-dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+      <button type="button" class="st-nav-link st-nav-dropdown-toggle" data-st-category-toggle aria-expanded="false">
         <span>{{ text_category }}</span>
         <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
       </button>
@@ -26,7 +26,7 @@
         {% endfor %}
       </ul>
     </div>
-  {% endif %}
+  {% endif %} #}
 
   <a class="st-nav-link{% if is_products %} is-active{% endif %}" href="{{ catalog_href }}"{% if is_products %} aria-current="page"{% endif %}>{{ text_catalog }}</a>
   <a class="st-nav-link{% if is_compare %} is-active{% endif %}" href="{{ compare_href }}"{% if is_compare %} aria-current="page"{% endif %}>{{ text_compare }}</a>

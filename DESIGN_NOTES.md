@@ -23,7 +23,7 @@ All tokens are in the first `:root` block of
 
 | Group | Examples |
 | --- | --- |
-| Colours | `--color-bg-base` (`#07101f`), `--color-surface-card` (`#0d1a30`), `--color-accent-primary` (`#b8ff5a`), `--color-text-primary`, `--color-text-secondary`, `--color-alert-danger`, `--color-alert-warning`, `--color-info` |
+| Colours | `--color-bg-base` (`#0b0d12`), `--color-surface-card` (`#111827`), `--color-accent-primary` (`#b6ff5c`), `--color-text-primary`, `--color-text-secondary`, `--color-alert-danger`, `--color-alert-warning`, `--color-info` |
 | Radii | `--radius-sm`, `--radius-md`, `--radius-lg` |
 | Spacing | `--space-1` … `--space-8` |
 | Fluid type | `--text-xs` … `--text-hero` (all larger sizes use `clamp()`) |
@@ -59,8 +59,11 @@ newer rules are intentionally grouped after the legacy rules.
   logo, full-width search, language/currency/wishlist/cart/account row,
   accessible mobile menu toggle.
 - `catalog/view/template/common/home.twig` — hero, model-number compatibility
-  search, brand chips, trust strip, filtered category tiles, product grid,
-  AJAX result cards.
+  search, quick-search chips, trust strip, filtered category tiles, product grid,
+  AJAX result cards. The chips use terms that exist in both the Arabic and
+  English demo product names (`4K`, `HD`, `USB`, `RF`) because the demo products
+  do not have manufacturer records; the `brand_chips` view variable name is kept
+  for the existing integration point.
 - `catalog/view/template/common/footer.twig` — three-column footer, single
   "Contact us", WhatsApp button, mobile-menu and sticky-cart JS.
 - `catalog/view/template/common/menu.twig` — store navigation using
@@ -75,19 +78,24 @@ newer rules are intentionally grouped after the legacy rules.
   no-results state.
 - `catalog/view/template/product/special.twig` — specials listing.
 - `catalog/view/template/product/product.twig` — gallery, buy box, options,
-  spec table, tabs, sticky mobile add-to-cart.
+  visible specifications/compatibility table, attribute tab, sticky mobile
+  add-to-cart. The visible table always has the model, brand (when set), product
+  codes and availability, so demo products without attributes still show a
+  spec/compatibility section.
 - `catalog/view/template/error/not_found.twig` — polished 404.
 - `catalog/view/template/checkout/cart_list.twig` — polished empty-cart state.
 - `extension/opencart/catalog/view/template/module/banner.twig` — explicit
   `width`/`height` on banner images (CLS).
 
 ### Controllers / language (kept intentionally small)
-- `catalog/controller/common/home.php` — adds `brand_chips`, compatibility
-  endpoint, product card data and `tech_specs`. This is the one core-controller
-  change; it is required because the homepage layout data does not otherwise
-  expose model/brand chip data. No schema change.
+- `catalog/controller/common/home.php` — adds `brand_chips` plus the wishlist and
+  compare `formaction` links used by the homepage cards. The compatibility
+  endpoint and `tech_specs` already existed in the baseline. This is a small
+  view-model addition; no schema change.
 - `catalog/controller/common/footer.php` — adds `telephone` and `home` to the
   footer view model.
+- These two view-model additions are the only controller changes; everything else
+  is template, language, CSS, font or image work.
 - `catalog/language/ar|en-gb/...` — new copy for header, footer, home, product
   cards. Language files contain strings only (OpenCart 4 cannot store arrays in
   language files).
@@ -115,7 +123,7 @@ newer rules are intentionally grouped after the legacy rules.
 
 ## 6. Responsive rules
 
-- Product grids: 2 columns on phones, 3 from 640/768 px, 4 from 1100 px.
+- Product grids: 2 columns on phones, 3 from 768 px, 4 from 1200 px.
 - Category grid: aimed at 2/3/4 columns; tiles with zero products are hidden by
   the home template (`category.total > 0`).
 - Touch targets: header controls, chips, add-to-cart, wishlist/compare and

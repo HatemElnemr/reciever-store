@@ -1157,7 +1157,7 @@ html[dir="rtl"] .st-category-arrow { transform: scaleX(-1); }
   background: var(--ui-accent); color: var(--ui-accent-contrast) !important;
   font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer;
 }
-.st-product-add .material-symbols-outlined { font-size: 19px; color: var(--ui-accent-contrast) !important; }
+.st-product-add .material-symbols-outlined { font-size: 19px; color: var(--ui-surface) !important; }
 .st-product-add:hover { background: var(--ui-accent-hover); }
 .st-product-add:disabled { background: var(--ui-surface-raised); color: var(--ui-muted) !important; cursor: not-allowed; }
 .st-product-add:disabled .material-symbols-outlined { color: var(--ui-muted) !important; }
@@ -1289,6 +1289,27 @@ html[dir="rtl"] .st-category-arrow { transform: scaleX(-1); }
 .st-product-tabs .nav-link.active { border-color: var(--ui-line) var(--ui-line) var(--ui-surface); background: var(--ui-surface); color: var(--ui-accent); }
 .st-product-tabs .tab-content { padding: clamp(1rem, 2.4vw, 1.6rem); border: 1px solid var(--ui-line); border-block-start: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); background: var(--ui-surface); }
 .st-spec-table th { color: var(--ui-muted); font-weight: 600; }
+.st-spec-section {
+  margin-block: 1.4rem;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--radius-md);
+  background: var(--ui-surface);
+}
+.st-spec-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-block-end: .8rem;
+}
+.st-spec-heading h2 { margin: 0; font-size: var(--text-lg); line-height: 1.3; }
+.st-spec-heading p { max-width: 54ch; margin: 0; color: var(--ui-muted); font-size: .84rem; }
+.st-spec-section .table-responsive { margin: 0; }
+.st-spec-section .st-spec-table { margin: 0; }
+.st-spec-section .st-spec-table th[scope="row"] { width: 42%; overflow-wrap: anywhere; }
+.st-spec-section .st-spec-table td { overflow-wrap: anywhere; }
 
 .st-sticky-cart {
   position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 900;

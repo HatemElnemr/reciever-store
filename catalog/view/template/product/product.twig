@@ -123,7 +123,7 @@
                                 <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" id="input-option-value-{{ option_value.product_option_value_id }}" class="form-check-input"/>
                                 <label for="input-option-value-{{ option_value.product_option_value_id }}" class="form-check-label">
                                   {% if option_value.image %}
-                                    <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %}{{ option_value.price_prefix }} {{ option_value.price }}{% endif %}" class="img-thumbnail" loading="lazy"/>{% endif %}
+                                    <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %}{{ option_value.price_prefix }} {{ option_value.price }}{% endif %}" class="img-thumbnail" width="80" height="80" loading="lazy"/>{% endif %}
                                   {{ option_value.name }}
                                   {% if option_value.price %}
                                     ({{ option_value.price_prefix }}{{ option_value.price }})
@@ -144,7 +144,7 @@
                                 <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" id="input-option-value-{{ option_value.product_option_value_id }}" class="form-check-input"/>
                                 <label for="input-option-value-{{ option_value.product_option_value_id }}" class="form-check-label">
                                   {% if option_value.image %}
-                                    <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %}{{ option_value.price_prefix }} {{ option_value.price }}{% endif %}" class="img-thumbnail" loading="lazy"/>{% endif %}
+                                    <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %}{{ option_value.price_prefix }} {{ option_value.price }}{% endif %}" class="img-thumbnail" width="80" height="80" loading="lazy"/>{% endif %}
                                   {{ option_value.name }}
                                   {% if option_value.price %}
                                     ({{ option_value.price_prefix }}{{ option_value.price }})
@@ -241,6 +241,25 @@
             </div>
           </div>
         </div>
+
+        {% if model or manufacturer or product_codes or stock %}
+          <section class="st-spec-section" aria-labelledby="spec-compat-title">
+            <div class="st-spec-heading">
+              <h2 id="spec-compat-title">{{ text_spec_compatibility }}</h2>
+              <p>{{ text_spec_compatibility_help }}</p>
+            </div>
+            <div class="table-responsive">
+              <table class="table st-spec-table">
+                <tbody>
+                  {% if model %}<tr><th scope="row">{{ text_model_number }}</th><td>{{ model }}</td></tr>{% endif %}
+                  {% if manufacturer %}<tr><th scope="row">{{ text_brand }}</th><td>{{ manufacturer }}</td></tr>{% endif %}
+                  {% for product_code in product_codes %}<tr><th scope="row">{{ product_code.code }}</th><td>{{ product_code.value }}</td></tr>{% endfor %}
+                  {% if stock %}<tr><th scope="row">{{ text_stock }}</th><td>{{ stock }}</td></tr>{% endif %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        {% endif %}
 
         <div class="st-product-tabs">
           <ul class="nav nav-tabs">

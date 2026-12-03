@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="theme-color" content="#07101f">
+  <meta name="theme-color" content="#0b0d12">
   <title>{{ title }}</title>
   <base href="{{ base }}"/>
   {% if description %}
@@ -15,6 +15,7 @@
   {% endif %}
   <link rel="preload" href="catalog/view/stylesheet/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="catalog/view/stylesheet/fonts/plex-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="catalog/view/stylesheet/fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="catalog/view/stylesheet/fonts/fonts.css" rel="stylesheet">
   <script src="{{ jquery }}" type="text/javascript"></script>
   {% if direction == 'rtl' %}
@@ -64,10 +65,6 @@
         </div>
 
         <div class="st-header-actions">
-          <button type="button" class="st-icon-button st-menu-toggle" data-st-menu-toggle aria-controls="st-header-nav" aria-expanded="false">
-            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-            <span class="st-visually-hidden">{{ text_menu }}</span>
-          </button>
 
           {{ language }}
           {{ currency }}
