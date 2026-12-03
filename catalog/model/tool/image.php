@@ -72,12 +72,25 @@ class Image extends \Opencart\System\Engine\Model {
 				}
 			}
 
+			$cache_file = DIR_IMAGE . $image_new;
+			$cache_directory = dirname($cache_file);
+
+			// The image cache may be read-only on a deployment. Keep the original
+			// image usable and avoid PHP warnings when the cache cannot be written.
+			if (!is_dir($cache_directory) || !is_writable($cache_directory)) {
+				return $this->config->get('config_url') . 'image/' . str_replace(' ', '%20', $image_old);
+			}
+
 			if ($width_orig != $width || $height_orig != $height) {
 				$image = new \Opencart\System\Library\Image(DIR_IMAGE . $image_old);
 				$image->resize($width, $height, $default);
-				$image->save(DIR_IMAGE . $image_new);
+				@$image->save($cache_file);
 			} else {
-				copy(DIR_IMAGE . $image_old, DIR_IMAGE . $image_new);
+				@copy(DIR_IMAGE . $image_old, $cache_file);
+			}
+
+			if (!is_file($cache_file) || filesize($cache_file) === 0) {
+				return $this->config->get('config_url') . 'image/' . str_replace(' ', '%20', $image_old);
 			}
 		}
 
